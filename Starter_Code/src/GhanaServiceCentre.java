@@ -31,7 +31,8 @@ public class GhanaServiceCentre {
         // Required minimum: urgencyLevel must matter most.
         // Suggested formula:
         // (urgencyLevel * 10) + urgencyBonus - estimatedMinutes + small arrival fairness adjustment
-        return 0;
+        int priority = (request.urgencyLevel * 10) + urgencyBonus - request.estimatedMinutes + request.arrivalOrder;
+        return priority;
     }
 
     public void admitRequest(Request request) {
@@ -41,13 +42,52 @@ public class GhanaServiceCentre {
         // Rule 3: Else add to normalQueue.
         // Rule 4: If any bounded structure is full, increase overflowCount.
         // Rule 5: Push an ActionRecord for successful admissions.
+        if (request.needsCorrection) {
+            if (correctionDeque.addRear(request)) {
+                actions.push(new ActionRecord("ADMIT_CORRECTION", request));
+            } else {
+                overflowCount++;
+            }
+        } else if (request.urgencyLevel >= 4) {
+            if (urgentQueue.offer(request)) {
+                actions.push(new ActionRecord("ADMIT_URGENT", request));
+            } else {
+                overflowCount++;
+            }
+        } else {
+            if (normalQueue.enqueue(request)) {
+                actions.push(new ActionRecord("ADMIT_NORMAL", request));
+            } else {
+                overflowCount++;
+            }
+        }
     }
 
     public Request serveNextRequest() {
         // TODO 21: Serve urgentQueue first, then correctionDeque, then normalQueue.
         // TODO 22: Update served counters and totalEstimatedMinutesServed.
         // TODO 23: Push a SERVE action onto the stack.
-        return null;
+        Request request = null;
+        if (!urgentQueue.isEmpty()) {
+            request = urgentQueue.poll();
+            servedCount++;
+            urgentServed++;
+            totalEstimatedMinutesServed += request.estimatedMinutes;
+            actions.push(new ActionRecord("SERVE", request));
+        } else if (!correctionDeque.isEmpty()) {
+            request = correctionDeque.removeFront();
+            servedCount++;
+            correctionServed++;
+            totalEstimatedMinutesServed += request.estimatedMinutes;
+            actions.push(new ActionRecord("SERVE", request));
+        } else if (!normalQueue.isEmpty()) {
+            request = normalQueue.dequeue();
+            servedCount++;
+            normalServed++;
+            totalEstimatedMinutesServed += request.estimatedMinutes;
+            actions.push(new ActionRecord("SERVE", request));
+        }
+        return request;
     }
 
     public void undoLastAction() {
@@ -56,6 +96,25 @@ public class GhanaServiceCentre {
         // - If the last action was SERVE, re-admit the request using admitRequest(request).
         // - If the last action was an admission, explain in your report how you handled or limited undo.
         // Stronger solution: remove the exact request from the structure it entered.
+        ActionRecord action = actions.pop();
+        if (action != null) {
+            if ("SERVE".equals(action.actionType)) {
+                // Reverse statistics
+                servedCount--;
+                totalEstimatedMinutesServed -= action.request.estimatedMinutes;
+                
+                if (action.request.needsCorrection) {
+                    correctionServed--;
+                } else if (action.request.urgencyLevel >= 4) {
+                    urgentServed--;
+                } else {
+                    normalServed--;
+                }
+                
+                // Re-admit the request
+                admitRequest(action.request);
+            }
+        }
     }
 
     public void printReport() {

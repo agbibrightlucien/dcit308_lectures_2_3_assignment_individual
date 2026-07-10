@@ -11,9 +11,9 @@ public class GhanaServiceSimulator {
         }
 
         // TODO 25: Replace these example values with values from your index-number rules.
-        int normalCapacity = 10;
-        int correctionCapacity = 6;
-        int urgencyBonus = 1;
+        int normalCapacity = 8;
+        int correctionCapacity = 4;
+        int urgencyBonus = 0;
         int serviceSteps = 20;
 
         GhanaServiceCentre centre = new GhanaServiceCentre(normalCapacity, correctionCapacity, urgencyBonus);

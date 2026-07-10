@@ -1,0 +1,38 @@
+requestId,arrivalOrder,location,serviceType,urgencyLevel,estimatedMinutes,needsCorrection,notes
+REQ001,1,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ002,2,Madina NIA Center,GHANA_CARD_CORRECTION,2,10,true,Misspelled name on birth certificate
+REQ003,3,Madina NIA Center,GHANA_CARD_REGISTRATION,5,8,false,Elderly applicant priority seating
+REQ004,4,Madina NIA Center,GHANA_CARD_REPLACEMENT,3,12,false,Lost card replacement inquiry
+REQ005,5,Madina NIA Center,GHANA_CARD_CORRECTION,1,10,true,Wrong digital address code
+REQ006,6,Madina NIA Center,GHANA_CARD_REGISTRATION,4,10,false,Applicant with physical disability
+REQ007,7,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ008,8,Madina NIA Center,GHANA_CARD_REPLACEMENT,2,12,false,Damaged chip replacement
+REQ009,9,Madina NIA Center,GHANA_CARD_CORRECTION,3,10,true,Inconsistent date of birth documents
+REQ010,10,Madina NIA Center,GHANA_CARD_REGISTRATION,4,10,false,Pregnant woman priority check-in
+REQ011,11,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ012,12,Madina NIA Center,GHANA_CARD_REGISTRATION,1,15,false,Standard first-time applicant
+REQ013,13,Madina NIA Center,GHANA_CARD_CORRECTION,2,10,true,Gender field spelling correction
+REQ014,14,Madina NIA Center,GHANA_CARD_REGISTRATION,5,10,false,Medical emergency case at registration
+REQ015,15,Madina NIA Center,GHANA_CARD_REPLACEMENT,2,12,false,Lost card replacement fee receipt
+REQ016,16,Madina NIA Center,GHANA_CARD_REGISTRATION,3,15,false,Standard first-time applicant
+REQ017,17,Madina NIA Center,GHANA_CARD_REGISTRATION,4,8,false,Nursing mother priority check-in
+REQ018,18,Madina NIA Center,GHANA_CARD_REGISTRATION,1,15,false,Standard first-time applicant
+REQ019,19,Madina NIA Center,GHANA_CARD_CORRECTION,2,10,true,Incorrect spelling of surname
+REQ020,20,Madina NIA Center,GHANA_CARD_REGISTRATION,5,10,false,Blind applicant requiring assistance
+REQ021,21,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ022,22,Madina NIA Center,GHANA_CARD_REPLACEMENT,2,12,false,Lost card renewal slip
+REQ023,23,Madina NIA Center,GHANA_CARD_REGISTRATION,4,12,false,Applicant with severe health condition
+REQ024,24,Madina NIA Center,GHANA_CARD_CORRECTION,1,10,true,Middle name matching error
+REQ025,25,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ026,26,Madina NIA Center,GHANA_CARD_REGISTRATION,1,15,false,Standard first-time applicant
+REQ027,27,Madina NIA Center,GHANA_CARD_REGISTRATION,5,10,false,Deaf applicant requiring sign translator
+REQ028,28,Madina NIA Center,GHANA_CARD_REPLACEMENT,2,12,false,Damaged card chip renewal
+REQ029,29,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ030,30,Madina NIA Center,GHANA_CARD_CORRECTION,3,10,true,Wrong birthplace on biometric form
+REQ031,31,Madina NIA Center,GHANA_CARD_REGISTRATION,4,10,false,Military service personnel urgent dispatch
+REQ032,32,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ033,33,Madina NIA Center,GHANA_CARD_REGISTRATION,1,15,false,Standard first-time applicant
+REQ034,34,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ035,35,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
+REQ036,36,Madina NIA Center,GHANA_CARD_REPLACEMENT,3,12,false,Lost card replacement check
+REQ037,37,Madina NIA Center,GHANA_CARD_REGISTRATION,2,15,false,Standard first-time applicant
